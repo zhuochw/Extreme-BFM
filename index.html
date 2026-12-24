@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Extreme BFM: A Behavioral Foundation Model for Extreme and Generalist Humanoid Control</title>
+  <meta name="description" content="Watch Extreme BFM on the Unitree G1 in real-world demonstrations of extreme motion tracking, disturbance recovery, live teleoperation, and reward-conditioned locomotion.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261224i">
+</head>
+<body>
+  <a class="skip-link" href="#abstract">Skip to content</a>
+
+  <!-- Inline SVG symbol library -->
+  <svg class="icon-library" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <line x1="10" y1="9" x2="8" y2="9"/>
+      </symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="6 4 20 12 6 20 6 4"/>
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="4" width="4" height="16"/>
+        <rect x="14" y="4" width="4" height="16"/>
+      </symbol>
+      <symbol id="icon-cite" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 11H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v7a4 4 0 0 1-4 4"/>
+        <path d="M21 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v7a4 4 0 0 1-4 4"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </symbol>
+      <symbol id="icon-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        <line x1="11" y1="8" x2="11" y2="14"/>
+        <line x1="8" y1="11" x2="14" y2="11"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero container">
+    <header class="paper-header">
+      <h1 id="paper-title">
+        <span class="title-line"><span class="project-name">Extreme BFM:</span> A Behavioral Foundation Model for</span>
+        <span class="title-line">Extreme and Generalist Humanoid Control</span>
+      </h1>
+      <p class="paper-subtitle">
+        The Unitree G1 tracks breakdance routines, recovers from kicks, and follows a live operator.
+      </p>
+
+      <div class="byline">
+        <ul class="authors" aria-label="Authors">
+          <li>Chengwei Zhuo<sup>1</sup></li>
+          <li>Chaojie Fu<sup>1</sup></li>
+          <li>Hongyi Li<sup>1</sup></li>
+          <li>Xianwei Liu<sup>3</sup></li>
+          <li>Lei Jiang<sup>1</sup></li>
+          <li>Yucheng Tao<sup>1</sup></li>
+          <li>Yanyan Yuan<sup>3</sup></li>
+          <li>Shaowen Cheng<sup>3</sup></li>
+          <li>Yongbin Jin<sup>1,2,3</sup></li>
+          <li>Hongtao Wang<sup>1,2,3,*</sup></li>
+        </ul>
+        <ol class="affiliations" aria-label="Affiliations">
+          <li><sup>1</sup> Center for X-Mechanics, Zhejiang University</li>
+          <li><sup>2</sup> ZJU-Hangzhou Global Scientific and Technological Innovation Center, Zhejiang University</li>
+          <li><sup>3</sup> MirrorMe Technology Co., Ltd.</li>
+        </ol>
+        <p class="author-note"><sup>*</sup> Corresponding author</p>
+
+        <!-- Three viewports on the original logo strip from https://luyili.github.io/pgmt/ -->
+        <svg class="affiliation-logos" viewBox="0 0 712 80" role="img"
+             aria-label="Zhejiang University, Center for X-Mechanics, and MirrorMe Technology">
+          <defs>
+            <image id="pgmt-logos" href="assets/images/pgmt-affiliations.png" width="1266" height="147"/>
+          </defs>
+          <svg width="240" height="80" viewBox="70 33 240 80" overflow="hidden">
+            <use href="#pgmt-logos"/>
+          </svg>
+          <svg x="284" width="146" height="80" viewBox="825 28 146 80" overflow="hidden">
+            <use href="#pgmt-logos"/>
+          </svg>
+          <svg x="476" width="236" height="80" viewBox="545 31 236 80" overflow="hidden">
+            <use href="#pgmt-logos"/>
+          </svg>
+        </svg>
+      </div>
+
+      <div class="resource-buttons" role="group" aria-label="Paper resources">
+        <a class="button button-primary" href="#demonstrations">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-video"/></svg>
+          <span>Videos</span>
+        </a>
+        <span class="button button-primary unavailable" aria-disabled="true" title="Paper link will be enabled upon release">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-paper"/></svg>
+          <span>Paper</span>
+          <span class="soon">Soon</span>
+        </span>
+        <span class="button unavailable" aria-disabled="true" title="arXiv preprint will be linked upon release">
+          <span class="arxiv-mark" aria-hidden="true">&chi;</span>
+          <span>arXiv</span>
+          <span class="soon">Soon</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main overview film -->
+    <figure class="teaser-figure" hidden>
+      <div class="teaser-screen" id="hero-video-container">
+        <!-- Populated automatically by script.js from HERO_VIDEO config -->
+      </div>
+
+      <div class="teaser-toolbar">
+        <span class="teaser-label" id="hero-toolbar-label">Zero-shot deployment on a 29-DoF Unitree G1 humanoid</span>
+        <button type="button" class="toolbar-link" id="hero-toolbar-action" data-open-video>
+          <span>Watch the full video</span>
+        </button>
+      </div>
+
+      <figcaption>
+        On the 29-DoF <strong>Unitree G1</strong>, Extreme BFM uses the robot’s proprioceptive
+        history and a task vector to predict joint targets at 50&nbsp;Hz.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ==================== STICKY SECTION NAV ==================== -->
+  <nav class="section-nav" aria-label="Page contents">
+    <div class="container nav-inner">
+      <a href="#abstract" class="nav-link active" data-section="abstract">Abstract</a>
+      <a href="#method" class="nav-link" data-section="method">Method Overview</a>
+      <a href="#demonstrations" class="nav-link" data-section="demonstrations">Demonstrations</a>
+    </div>
+  </nav>
+
+  <!-- ==================== ABSTRACT SECTION ==================== -->
+  <section id="abstract" class="abstract-section section container">
+    <h2>Abstract</h2>
+    <div class="abstract-layout">
+      <!-- Project-page summary of the manuscript and its benchmark results. -->
+      <div class="abstract-copy">
+        <p>
+          Humanoid behavioral foundation models (BFMs) let a robot follow a motion clip or
+          pursue a new reward without retraining. Yet a robot can reproduce the style of a
+          breakdance while missing the precise sequence of poses it needs to complete a flip.
+        </p>
+        <p>
+          We introduce <em>Extreme BFM</em>, which trains one policy for frame-by-frame motion
+          tracking and reward-conditioned control. We learn a forward–backward task
+          representation and a differentiable world model from recorded simulator transitions.
+          The world model lets us trace errors in predicted poses and velocities back to
+          earlier actions, giving the policy a learning signal that spans multiple steps.
+        </p>
+        <p>
+          In simulation, Extreme BFM reduces mean absolute joint-angle error relative to UFO-FB
+          by 39.4% on LAFAN1 and 52.6% on XtremeMotion. We deploy the trained policies on a
+          Unitree G1 without fine-tuning. After a kick interrupts a breakdance, the G1 catches
+          up with the reference motion and completes two consecutive back handsprings. We also
+          demonstrate whole-body teleoperation and reward-specified locomotion.
+        </p>
+      </div>
+      <figure class="paper-figure">
+        <button type="button" class="figure-zoom" id="zoom-results" aria-haspopup="dialog"
+                aria-label="Enlarge Figure 1" data-full="assets/images/teaser.png?v=20261222i">
+          <img src="assets/images/teaser-preview.jpg?v=20261222i" width="1690" height="1233"
+               alt="The G1 resumes a breakdance after a kick, performs two back handsprings, walks on command and follows an operator. Training curves compare Extreme BFM with UFO-FB."
+               loading="lazy">
+          <span class="zoom-label">
+            <svg class="btn-icon" aria-hidden="true"><use href="#icon-zoom"/></svg>
+            Enlarge
+          </span>
+        </button>
+        <figcaption>
+          <strong>Figure 1. Extreme BFM in simulation and on the Unitree G1.</strong>
+          After a kick interrupts its breakdance, the G1 catches up with the reference motion and
+          completes two consecutive back handsprings (CMU&nbsp;85_14).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================== METHOD OVERVIEW ==================== -->
+  <section id="method" class="method-section section container">
+    <h2>Method Overview</h2>
+    <p class="method-overview">
+      At each step, the policy combines the robot’s recent proprioceptive observations
+      with a task vector to set targets for 29 joints. We train the forward–backward (FB)
+      representation and the world model exclusively on transitions collected in simulation.
+      We then freeze the world model and roll out the current policy for 32 imagined steps
+      (0.64&nbsp;s) from states sampled from the replay buffer. In the tracking branch,
+      the encoder updates the task vector using the next eight reference frames. We score
+      the predicted body poses and velocities against the corresponding reference frame at
+      each step. In the fixed-task branch, the vector stays constant so a reward can specify
+      a goal such as walking forward while turning. We give both returns equal weight and
+      backpropagate through the world model to update the shared policy. On the G1, only
+      the encoder and policy run at 50&nbsp;Hz on a single NVIDIA Jetson Orin NX.
+    </p>
+    <figure class="paper-figure">
+      <button type="button" class="figure-zoom" id="zoom-method" aria-haspopup="dialog"
+              aria-label="Enlarge Figure 2" data-full="assets/images/framework-20261222.png">
+        <img src="assets/images/framework-20261222-preview.png" width="2190" height="1095"
+             alt="Simulator transitions train the task representation and world model. Two branches share a 32-step rollout process, one with a moving reference and one with a fixed task. The joint return updates the policy."
+             loading="lazy">
+        <span class="zoom-label">
+          <svg class="btn-icon" aria-hidden="true"><use href="#icon-zoom"/></svg>
+          Enlarge
+        </span>
+      </button>
+      <figcaption>
+        <strong>Figure 2. Extreme BFM training framework.</strong>
+        The red arrow traces the policy gradient from the joint return. The green arrow shows
+        how detached returns train the critics. Flames mark trainable modules and snowflakes mark
+        frozen ones at each stage.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ==================== REAL-WORLD DEMONSTRATIONS SECTION ==================== -->
+  <section id="demonstrations" class="demonstrations-section section">
+    <div class="container">
+      <h2>Real-World Demonstrations</h2>
+
+      <div class="demo-tabs" role="group" aria-label="Filter demonstrations"></div>
+
+      <!-- Dynamically rendered by script.js from DEMO_CATEGORIES in videos-config.js -->
+      <div id="demo-sections" class="demo-sections"></div>
+
+      <p class="demo-note">
+        All clips show real hardware at the original playback speed. Audio has been removed.
+      </p>
+
+      <div class="deployment-note" aria-label="Onboard system specifications">
+        <span class="deployment-label">Deployment setup</span>
+        <ul class="deployment-specs">
+          <li>Unitree G1 (29-DoF)</li>
+          <li>50&nbsp;Hz Onboard Policy</li>
+          <li>Single Shared Latent Interface (<em>o</em>, <em>z</em>)</li>
+          <li>Zero-Shot Sim-to-Real</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <p class="footer-title">Extreme BFM</p>
+        <p class="footer-subtitle">
+          A Behavioral Foundation Model for Extreme and Generalist Humanoid Control
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <a href="#paper-title" class="back-to-top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: PAPER FIGURES ==================== -->
+  <dialog id="figure-dialog" class="modal-dialog large-figure" aria-labelledby="figure-title">
+    <div class="modal-header">
+      <span class="modal-title" id="figure-title"></span>
+      <button type="button" class="figure-scale" aria-label="Double figure size" aria-pressed="false">2&times;</button>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close enlarged figure" autofocus>
+        <svg class="btn-icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body figure-modal-body" tabindex="0"></div>
+  </dialog>
+
+  <!-- ==================== MODAL: FULL OVERVIEW VIDEO ==================== -->
+  <dialog id="video-dialog" class="modal-dialog video-dialog" aria-label="Full overview video">
+    <div class="modal-header">
+      <span class="modal-title">Extreme BFM &mdash; Main Overview Video</span>
+      <button type="button" class="modal-close" data-close-dialog aria-label="Close video dialog">
+        <svg class="btn-icon" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body video-modal-body" id="video-modal-body">
+      <!-- Populated by script.js -->
+    </div>
+  </dialog>
+
+  <script src="videos-config.js?v=20261224j"></script>
+  <script src="script.js?v=20261224i"></script>
+</body>
+</html>
