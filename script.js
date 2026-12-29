@@ -5,72 +5,20 @@
   const categories = window.DEMO_CATEGORIES || [];
 
   /* ------------------------------------------------------------------------
-     1. Hero Teaser Video & Full-Video Modal
+     1. Inline Overview Video
      ------------------------------------------------------------------------ */
-  const heroContainer = document.getElementById("hero-video-container");
-  const heroToolbarLabel = document.getElementById("hero-toolbar-label");
-  const heroToolbarAction = document.getElementById("hero-toolbar-action");
-  const videoDialog = document.getElementById("video-dialog");
-  const videoModalBody = document.getElementById("video-modal-body");
-
   function renderHeroVideo() {
-    if (!heroContainer) return;
-    if (heroToolbarLabel && heroConfig.toolbarLabel) {
-      heroToolbarLabel.textContent = heroConfig.toolbarLabel;
-    }
-
-    if (heroConfig.src) {
-      heroContainer.closest("figure").hidden = false;
-      heroContainer.innerHTML = `
-        <video id="hero-video" aria-label="Extreme BFM project video" controls autoplay muted loop playsinline preload="metadata" ${
-          heroConfig.poster ? `poster="${heroConfig.poster}"` : ""
-        }>
-          <source src="${heroConfig.src}" type="video/mp4">
-        </video>
-      `;
-
-      if (heroToolbarAction) {
-        const dur = heroConfig.duration ? ` (${heroConfig.duration})` : "";
-        const action = heroConfig.narrated ? "Watch with English narration" : "Watch the full video";
-        heroToolbarAction.innerHTML = `<span>${action}${dur} &rarr;</span>`;
-        heroToolbarAction.classList.remove("muted-action");
-      }
-    }
-  }
-
-  function openFullVideoModal() {
-    if (!videoDialog || !videoModalBody) return;
-    const modalSrc = heroConfig.fullSrc || heroConfig.src;
-    if (!modalSrc) return;
-
-    videoModalBody.innerHTML = `
-      <video id="overview-video" controls ${heroConfig.narrated ? "" : "muted"} playsinline preload="metadata" ${
+    const heroContainer = document.getElementById("hero-video-container");
+    if (!heroContainer || !heroConfig.src) return;
+    heroContainer.closest("figure").hidden = false;
+    heroContainer.innerHTML = `
+      <video id="hero-video" aria-label="Extreme BFM project video" controls autoplay muted loop playsinline preload="metadata" ${
         heroConfig.poster ? `poster="${heroConfig.poster}"` : ""
       }>
-        <source src="${modalSrc}" type="video/mp4">
+        <source src="${heroConfig.src}" type="video/mp4">
       </video>
     `;
-    const hero = document.getElementById("hero-video");
-    if (hero && !hero.paused) {
-      hero.pause();
-      // Closing the full video must not restart the narration in the preview.
-      if (heroConfig.narrated) hero.muted = true;
-      videoDialog.addEventListener("close", () => hero.play().catch(() => {}), { once: true });
-    }
-    videoDialog.showModal();
-    // Start in the button's click handler so the browser permits audible playback.
-    videoModalBody.querySelector("video").play().catch(() => {
-      // If autoplay is restricted, the native play button remains available.
-    });
   }
-
-  document.querySelectorAll("[data-open-video]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (heroConfig.fullSrc || heroConfig.src) {
-        openFullVideoModal();
-      }
-    });
-  });
 
   /* ------------------------------------------------------------------------
      2. Categorized Demonstration Grids & Tabs
@@ -112,7 +60,6 @@
           <div class="clip-heading">
             <h4>${clip.title}</h4>
             ${clip.motion ? `<span class="clip-motion">${clip.motion}</span>` : ""}
-            ${clip.partial ? '<span class="clip-partial">Partial</span>' : ""}
           </div>
           ${timestamps(clip)}
           <p class="clip-error" role="status" hidden>Unable to play this clip. <a href="${base}.mp4${revision}">Open MP4</a></p>
@@ -170,7 +117,7 @@
             <span class="category-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
             <h3 id="heading-${cat.id}" class="category-title">${cat.title}</h3>
           </div>
-          <p class="category-subtitle">${cat.subtitle}</p>
+          ${cat.subtitle ? `<p class="category-subtitle">${cat.subtitle}</p>` : ""}
         </div>
         <div class="demo-grid">${cat.clips.map((clip) => clipCard(cat, clip)).join("")}</div>
       </section>
@@ -192,7 +139,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Native <dialog> Modals (Paper Figures & Video Lightbox)
+     3. Paper Figure Dialog
      ------------------------------------------------------------------------ */
   const figureDialog = document.getElementById("figure-dialog");
   if (figureDialog) {
@@ -235,14 +182,6 @@
         event.clientY >= rect.top &&
         event.clientY <= rect.bottom;
       if (!inside) dialog.close();
-    });
-
-    // Pause video on dialog close
-    dialog.addEventListener("close", () => {
-      dialog.querySelectorAll("video").forEach((v) => {
-        v.pause();
-        v.currentTime = 0;
-      });
     });
   });
 

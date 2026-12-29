@@ -1,11 +1,8 @@
-// Inline playback starts muted. The full player starts with English narration enabled.
+// The native player starts muted. Use its volume control for narration.
 window.HERO_VIDEO = {
-  src: "assets/media/hero/extreme-bfm-v14-narrated.mp4?v=20261224j",
+  src: "assets/media/hero/extreme-bfm-v25-narrated.mp4?v=20261229d",
   narrated: true,
-  fullSrc: "",
-  poster: "assets/media/hero/extreme-bfm-v14.jpg",
-  duration: "2:59",
-  toolbarLabel: "Zero-shot deployment on a 29-DoF Unitree G1 humanoid",
+  poster: "assets/media/hero/extreme-bfm-v25.jpg",
 };
 
 // Each slug maps to a silent MP4 and a JPEG in assets/media/<category>/.
@@ -26,7 +23,6 @@ window.DEMO_CATEGORIES = [
     id: "extreme-motion",
     tab: "Without perturbations",
     title: "Extreme Motion Tracking Without Perturbations",
-    subtitle: "The final three trials show partial executions.",
     clips: [
       { slug: "side-flip", title: "Side flip", motion: "CMU 90_08", duration: "0:07" },
       { slug: "webster", title: "Webster flip", motion: "CMU 85_06", duration: "0:15" },
@@ -39,9 +35,9 @@ window.DEMO_CATEGORIES = [
       { slug: "cmu-85-13", title: "Inverted breakdance", motion: "CMU 85_13", duration: "0:13" },
       { slug: "cmu-85-04", title: "Floorwork to handstand", motion: "CMU 85_04", duration: "0:23" },
       { slug: "dance-69-b", title: "Breakdance", motion: "CMU 85_12", duration: "0:25" },
-      { slug: "double-flip", title: "Dance and back handsprings", motion: "CMU 85_14", duration: "0:28", partial: true },
-      { slug: "flip-sequence", title: "Tumbling Combo", motion: "CMU 90_29", duration: "0:14", partial: true },
-      { slug: "flying-kick-b", title: "Flying spin kick", motion: "CMU 85_02", duration: "0:13", partial: true },
+      { slug: "double-flip", title: "Dance and back handsprings", motion: "CMU 85_14", duration: "0:28" },
+      { slug: "flip-sequence", title: "Tumbling Combo", motion: "CMU 90_29", duration: "0:14" },
+      { slug: "flying-kick-b", title: "Flying spin kick", motion: "CMU 85_02", duration: "0:13" },
     ],
   },
   {
@@ -60,7 +56,6 @@ window.DEMO_CATEGORIES = [
     id: "fall-recovery",
     tab: "Fall recovery",
     title: "Fall Recovery",
-    subtitle: "The G1 regains its footing after repeated kicks in one continuous trial.",
     clips: [
       { slug: "balance", title: "Balance and recovery", duration: "1:46", falls: [29, 94] },
     ],
@@ -69,7 +64,7 @@ window.DEMO_CATEGORIES = [
     id: "reward-optimization",
     tab: "Reward optimization",
     title: "Reward Optimization",
-    subtitle: "One frozen policy follows six different locomotion commands.",
+    subtitle: "For each locomotion task, we use reward-weighted state embeddings to infer a task vector for the same frozen policy.",
     clips: [
       { slug: "forward", title: "Forward walking", duration: "0:04", revision: "20261222i" },
       { slug: "step-left", title: "Stepping left", duration: "0:05", revision: "20261222i" },
