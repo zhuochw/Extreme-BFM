@@ -1,8 +1,8 @@
 // The native player starts muted. Use its volume control for narration.
 window.HERO_VIDEO = {
-  src: "assets/media/hero/extreme-bfm-v25-narrated.mp4?v=20261229d",
+  src: "assets/media/hero/extreme-bfm-v26-narrated.mp4?v=20261231a",
   narrated: true,
-  poster: "assets/media/hero/extreme-bfm-v25.jpg",
+  poster: "assets/media/hero/extreme-bfm-v26.jpg",
 };
 
 // Each slug maps to a silent MP4 and a JPEG in assets/media/<category>/.
@@ -44,7 +44,7 @@ window.DEMO_CATEGORIES = [
     id: "teleoperation",
     tab: "Teleoperation",
     title: "Teleoperation",
-    subtitle: "The G1 follows the operator’s whole-body movements in real time.",
+    subtitle: "The G1 follows the operator in real time by averaging the embeddings of the eight most recent retargeted poses.",
     clips: [
       { slug: "stepping", title: "Arm swings and stepping", duration: "0:18", revision: "20261222i" },
       { slug: "seated", title: "Sitting and leg raises", duration: "0:55", revision: "20261222i", holdLastFrame: true },
@@ -64,7 +64,7 @@ window.DEMO_CATEGORIES = [
     id: "reward-optimization",
     tab: "Reward optimization",
     title: "Reward Optimization",
-    subtitle: "For each locomotion task, we use reward-weighted state embeddings to infer a task vector for the same frozen policy.",
+    subtitle: "We weight state embeddings by the reward for a desired speed or turn rate to obtain a task vector for the frozen policy.",
     clips: [
       { slug: "forward", title: "Forward walking", duration: "0:04", revision: "20261222i" },
       { slug: "step-left", title: "Stepping left", duration: "0:05", revision: "20261222i" },

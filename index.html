@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Extreme BFM: A Behavioral Foundation Model for Extreme and Generalist Humanoid Control</title>
-  <meta name="description" content="Extreme BFM trains one policy to track highly dynamic motions, recover from kicks, and support live teleoperation and reward-specified gaits on a Unitree G1.">
+  <meta name="description" content="Extreme BFM uses a differentiable world model to train one humanoid policy for acrobatic motion tracking, push recovery, teleoperation, and reward-specified gaits.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..600&display=swap" rel="stylesheet">
@@ -143,25 +143,26 @@
       <!-- Manuscript abstract, split into the motivation, approach, and results. -->
       <div class="abstract-copy">
         <p>
-          As embodied intelligence advances, complex real-world tasks increasingly demand a
-          versatile, highly dynamic low-level controller for accurate whole-body execution.
-          However, existing off-policy humanoid behavioral foundation model (BFM) frameworks
-          struggle to track highly dynamic motions.
+          Behavioral foundation models (BFMs) provide a low-level control layer for humanoid
+          robots, translating diverse task prompts into whole-body execution without retraining.
+          However, existing off-policy BFM frameworks rely on stationary task embeddings and
+          noisy single-step critic gradients, struggling to track highly dynamic, contact-rich
+          motions.
         </p>
         <p>
-          We propose <em>Extreme BFM</em>, a robust BFM with extreme motion capabilities,
-          by decoupling off-policy representation learning from multi-step policy optimization
-          via a differentiable world model. We keep forward–backward (FB) learning on real
-          transitions to preserve the shared latent task space, while optimizing one policy
-          in imagination under per-frame mimic supervision to obtain accurate multi-step
-          gradients.
+          We present <em>Extreme BFM</em>, a generalist humanoid controller that unlocks
+          extreme agility by decoupling off-policy representation learning from multi-step
+          policy optimization via a differentiable world model. It trains the forward–backward
+          (FB) representation on real transitions to preserve a shared latent task space.
+          Meanwhile, imagined rollouts optimize a single policy across frame-aligned tracking
+          and fixed-task returns using multi-step analytical gradients.
         </p>
         <p>
-          This decoupling accelerates convergence, substantially lowers tracking error across
-          standard and extreme motions, and improves reward-conditioned locomotion accuracy.
-          Deployed zero-shot on a Unitree G1, our policy supports teleoperation,
-          reward-specified gaits, and perturbation-resilient extreme motion tracking,
-          providing an agile generalist foundational controller for humanoid robots.
+          This decoupling converges 5.7&times; faster than prior FB baselines, reduces joint
+          tracking error by 39.4%–52.6% across standard and extreme motions with push recovery,
+          and sharpens reward-conditioned locomotion. Deployed zero-shot on a Unitree G1,
+          Extreme BFM supports whole-body teleoperation, reward-specified gaits, and
+          kick-resilient acrobatic tracking.
         </p>
       </div>
       <figure class="paper-figure">
@@ -177,9 +178,10 @@
         </button>
         <figcaption>
           <strong>Figure 1. Extreme BFM in simulation and on the Unitree G1.</strong>
-          After a kick interrupts a breakdance (CMU&nbsp;85_14), the G1 resynchronizes with
-          the reference and completes two consecutive back handsprings. In simulation,
-          Extreme BFM reaches a joint-angle EMD of 0.80&nbsp;rad 5.7&times; faster than UFO-FB.
+          After a kick during a breakdance (CMU&nbsp;85_14), the G1 catches up with the
+          reference and completes two consecutive back handsprings. In simulation,
+          Extreme BFM reaches a joint-angle EMD of 0.80&nbsp;rad in 1.71&nbsp;hours,
+          compared with 9.77&nbsp;hours for UFO-FB, averaged over two seeds.
         </figcaption>
       </figure>
     </div>
@@ -189,16 +191,18 @@
   <section id="method" class="method-section section container">
     <h2>Method Overview</h2>
     <p class="method-overview">
-      A high-level planner can steer a frozen BFM through a task vector, but the controller’s
-      motion repertoire limits which plans it can execute. To expand that repertoire, we train
-      a forward–backward representation and a differentiable world model on transitions recorded
-      in simulation. We then freeze the world model and roll out one policy for 32 imagined steps.
-      The tracking branch updates the task vector from a sliding window of eight reference frames
-      and compares predicted poses and velocities with each successive target. The fixed-task
-      branch holds the vector constant to preserve reward-based control. We backpropagate the
-      average of both returns through the model so that later tracking errors can correct earlier
-      actions. At deployment, a new reward maps to a task vector that steers the policy without
-      retraining. Only the task encoder and policy run on the robot.
+      A single task vector can specify a steady walking speed. During a back handspring,
+      however, the target pose changes at every step. To handle both tasks with one policy,
+      Extreme BFM separates off-policy representation learning from multi-step policy
+      optimization. We train the forward–backward representation and a differentiable
+      world model on transitions recorded in simulation. For each policy update, we freeze
+      the world model and roll out the policy for 32 steps from states sampled from replay.
+      The tracking branch updates the task vector from the next eight reference frames
+      and scores each predicted pose and velocity against the corresponding frame.
+      The fixed-task branch keeps the vector constant so a new reward can steer the
+      policy without retraining. We backpropagate the average of both returns through
+      the world model, allowing later errors to guide earlier actions. Only the task
+      encoder and policy run on the robot.
     </p>
     <figure class="paper-figure">
       <button type="button" class="figure-zoom" id="zoom-method" aria-haspopup="dialog"
@@ -213,9 +217,9 @@
       </button>
       <figcaption>
         <strong>Figure 2. Extreme BFM training framework.</strong>
-        The red arrow traces the policy gradient from the joint return. The green arrow shows
-        how detached returns train the critics. Flames mark trainable modules and snowflakes mark
-        frozen ones at each stage.
+        The policy collects experience in simulation (a). The representation and world model
+        learn from replay (b). In imagination (c), the red arrow shows how both returns
+        update the shared policy. The green arrow shows how detached returns train the critics.
       </figcaption>
     </figure>
   </section>
@@ -259,7 +263,7 @@
     <div class="modal-body figure-modal-body" tabindex="0"></div>
   </dialog>
 
-  <script src="videos-config.js?v=20261229d"></script>
+  <script src="videos-config.js?v=20261231a"></script>
   <script src="script.js?v=20261225b"></script>
 </body>
 </html>
