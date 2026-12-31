@@ -1,8 +1,8 @@
 // The native player starts muted. Use its volume control for narration.
 window.HERO_VIDEO = {
-  src: "assets/media/hero/extreme-bfm-v26-narrated.mp4?v=20261231a",
+  src: "assets/media/hero/extreme-bfm-v27-narrated.mp4?v=20270101a",
   narrated: true,
-  poster: "assets/media/hero/extreme-bfm-v26.jpg",
+  poster: "assets/media/hero/extreme-bfm-v27.jpg",
 };
 
 // Each slug maps to a silent MP4 and a JPEG in assets/media/<category>/.
@@ -64,7 +64,7 @@ window.DEMO_CATEGORIES = [
     id: "reward-optimization",
     tab: "Reward optimization",
     title: "Reward Optimization",
-    subtitle: "We weight state embeddings by the reward for a desired speed or turn rate to obtain a task vector for the frozen policy.",
+    subtitle: "For each gait, we average reward-weighted state embeddings and project the result onto the task sphere to steer the frozen policy.",
     clips: [
       { slug: "forward", title: "Forward walking", duration: "0:04", revision: "20261222i" },
       { slug: "step-left", title: "Stepping left", duration: "0:05", revision: "20261222i" },

@@ -167,8 +167,8 @@
       </div>
       <figure class="paper-figure">
         <button type="button" class="figure-zoom" id="zoom-results" aria-haspopup="dialog"
-                aria-label="Enlarge Figure 1" data-full="assets/images/teaser.png?v=20261222i">
-          <img src="assets/images/teaser-preview.jpg?v=20261222i" width="1690" height="1233"
+                aria-label="Enlarge Figure 1" data-full="assets/images/teaser-20270101.png">
+          <img src="assets/images/teaser-20270101-preview.jpg" width="1690" height="1233"
                alt="The G1 resumes a breakdance after a kick, performs two back handsprings, walks and turns using reward embeddings, and follows an operator. Training curves compare Extreme BFM with UFO-FB."
                loading="lazy">
           <span class="zoom-label">
@@ -179,9 +179,9 @@
         <figcaption>
           <strong>Figure 1. Extreme BFM in simulation and on the Unitree G1.</strong>
           After a kick during a breakdance (CMU&nbsp;85_14), the G1 catches up with the
-          reference and completes two consecutive back handsprings. In simulation,
-          Extreme BFM reaches a joint-angle EMD of 0.80&nbsp;rad in 1.71&nbsp;hours,
-          compared with 9.77&nbsp;hours for UFO-FB, averaged over two seeds.
+          reference and completes two consecutive back handsprings. In simulation, Extreme BFM
+          reaches a joint-angle Earth mover’s distance (EMD) of 0.80&nbsp;rad 5.7&times; faster
+          than UFO-FB (1.71 vs. 9.77&nbsp;hours, averaged over two training seeds).
         </figcaption>
       </figure>
     </div>
@@ -191,18 +191,18 @@
   <section id="method" class="method-section section container">
     <h2>Method Overview</h2>
     <p class="method-overview">
-      A single task vector can specify a steady walking speed. During a back handspring,
-      however, the target pose changes at every step. To handle both tasks with one policy,
-      Extreme BFM separates off-policy representation learning from multi-step policy
-      optimization. We train the forward–backward representation and a differentiable
-      world model on transitions recorded in simulation. For each policy update, we freeze
-      the world model and roll out the policy for 32 steps from states sampled from replay.
-      The tracking branch updates the task vector from the next eight reference frames
-      and scores each predicted pose and velocity against the corresponding frame.
-      The fixed-task branch keeps the vector constant so a new reward can steer the
-      policy without retraining. We backpropagate the average of both returns through
-      the world model, allowing later errors to guide earlier actions. Only the task
-      encoder and policy run on the robot.
+      A steady walking speed can be specified by one task vector. A back handspring
+      requires a new target pose at every step. Extreme BFM learns both behaviors with
+      one policy. We train the forward–backward representation and a differentiable world
+      model on transitions collected in simulation. For representation learning, we
+      relabel these transitions with task vectors encoded from reference windows or
+      replayed goal states, or sampled uniformly from the latent space. We then freeze
+      the world model and roll out the policy for 32 steps. The tracking branch updates
+      the task vector from the next eight reference frames and compares each predicted
+      pose and velocity with its target. The fixed-task branch holds a sampled vector
+      constant, preserving the ability to specify new rewards without retraining.
+      We backpropagate both returns with equal weight through the world model.
+      Only the encoder and policy run on the robot.
     </p>
     <figure class="paper-figure">
       <button type="button" class="figure-zoom" id="zoom-method" aria-haspopup="dialog"
@@ -263,7 +263,7 @@
     <div class="modal-body figure-modal-body" tabindex="0"></div>
   </dialog>
 
-  <script src="videos-config.js?v=20261231a"></script>
+  <script src="videos-config.js?v=20270101a"></script>
   <script src="script.js?v=20261225b"></script>
 </body>
 </html>
